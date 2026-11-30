@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me | 이서영</title>
+  <meta name="description" content="Java와 Spring Boot를 사용하는 백엔드 개발자 이서영의 포트폴리오입니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
+
+  <style>
+    :root { --ink: #182323; --teal: #09675f; --muted: #50615e; --line: #d7e1dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: white; color: var(--ink); font: 400 1rem/1.7 "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -.014em; word-break: keep-all; }
+    h1, h2, p, dl, dd { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
+    .wrap { width: min(calc(100% - 64px), 940px); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; min-height: 80px; border-bottom: 1px solid var(--line); }
+    .signature { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+    nav { display: flex; align-items: center; gap: 28px; font-size: .94rem; }
+    nav a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 5px; }
+    .hero { padding: clamp(52px, 7vw, 84px) 0; }
+    .role { color: var(--teal); font-size: .95rem; font-weight: 600; letter-spacing: .012em; }
+    h1 { font-size: clamp(3.25rem,6vw,4.75rem); letter-spacing: -.055em; line-height: 1.12; margin: 13px 0 20px; font-weight: 760; }
+
+
+    .profile { border-top: 1px solid var(--ink); padding: 32px 0 52px; display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+    h2 { font-size: 1.55rem; letter-spacing: -.055em; }
+    .item { display: grid; grid-template-columns: 6em 1fr; gap: 16px; border-bottom: 1px solid var(--line); padding: 16px 0; }
+    .item:first-child { padding-top: 4px; }
+    dt { font-weight: 650; }
+    dd { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 20px 0; font-size: .85rem; }
+    @media(max-width: 720px) {
+      .wrap { width: min(calc(100% - 40px), 540px); }
+      header { min-height: 65px; }
+      nav { gap: 18px; }
+      .hero { padding: 48px 0; }
+
+      .profile { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 40px; }
+      .item { grid-template-columns: 6em 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="signature" href="./index.html" aria-label="이서영 메인">Seoyoung Lee</a>
+    <nav aria-label="주 메뉴"><a aria-current="page" href="./about.html">About Me</a><a href="https://github.com/leeseoyoung16">GitHub</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="hero"><h1 lang="en">About Me</h1></div>
+    <section class="profile"><h2>학력</h2><dl>
+      <div class="item"><dt>계명대학교</dt><dd>컴퓨터공학과 · 2027년 2월 졸업 예정</dd></div>
+      <div class="item"><dt>학점</dt><dd>4.20 / 4.50</dd></div>
+    </dl></section>
+    <section class="profile"><h2>수상</h2><dl>
+      <div class="item"><dt>최우수상</dt><dd>교내 캡스톤디자인 경진대회</dd></div>
+      <div class="item"><dt>우수상</dt><dd>지역혁신 인재양성 연합 페스티벌 · AI/DX 산출물 부문</dd></div>
+    </dl></section>
+    <section class="profile"><h2>자격증</h2><dl>
+      <div class="item"><dt>국가기술자격</dt><dd>정보처리기사</dd></div>
+      <div class="item"><dt>데이터베이스</dt><dd>SQLD</dd></div>
+      <div class="item"><dt>프로그래밍</dt><dd>COS Pro Python 1급</dd></div>
+    </dl></section>
+    <section class="profile"><h2>기술</h2><dl>
+      <div class="item"><dt>백엔드</dt><dd>Java · Spring Boot</dd></div>
+      <div class="item"><dt>데이터</dt><dd>MySQL · Redis</dd></div>
+    </dl></section>
+  </main>
+  <footer class="wrap">© 이서영</footer>
+</body>
+</html>
