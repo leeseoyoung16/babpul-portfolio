@@ -20,7 +20,7 @@
 
 ## 🎬 시연
 
-<img src="./assets/babpul-demo.gif" alt="밥플 앱 시연 화면" width="720">
+<img src="./assets/babpul-demo.gif" alt="밥플 앱 시연 화면" width="400">
 
 [▶ 앱 화면으로 기능 보기](https://youtu.be/plEzpADk9tQ)　·　[▶ 학생과 운영자의 이용 시나리오 보기](https://youtu.be/hIyk-QpC4Eo)
 
