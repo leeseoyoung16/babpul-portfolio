@@ -8,7 +8,7 @@ import com.babpul.userservice.auth.OAuth2SuccessHandler;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.TestPropertySource;
@@ -36,15 +36,15 @@ class InternalApiSecurityTest {
     @Autowired
     MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     JwtProvider jwtProvider;
-    @MockBean
+    @MockitoBean
     CustomUserDetailsService customUserDetailsService;
-    @MockBean
+    @MockitoBean
     CustomOAuth2UserService customOAuth2UserService;
-    @MockBean
+    @MockitoBean
     OAuth2SuccessHandler oAuth2SuccessHandler;
-    @MockBean
+    @MockitoBean
     ClientRegistrationRepository clientRegistrationRepository;
 
     @Test
