@@ -2,6 +2,10 @@
   <img src="./assets/babpul-banner.webp" alt="밥플 · Babpul - 간편한 학식 주문 플랫폼" width="400">
 </p>
 
+<p align="center">
+  <a href="https://leeseoyoung16.github.io/">🙋 개발자 포트폴리오</a>　·　<a href="https://leeseoyoung16.github.io/#/projects/babpul">밥플 프로젝트 소개</a>
+</p>
+
 **공강이 겹치는 학생을 연결하고, 학식 주문부터 결제까지 지원하는 캠퍼스 앱**
 
 - **학생**: 시간표를 올려 공강이 겹치는 밥 친구를 찾고, 학식을 미리 주문·결제
