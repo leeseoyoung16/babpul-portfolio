@@ -1,4 +1,6 @@
-# 🍚 밥플 · Babpul
+<p align="center">
+  <img src="./assets/babpul-banner.webp" alt="밥플 · Babpul - 간편한 학식 주문 플랫폼" width="400">
+</p>
 
 **공강이 겹치는 학생을 연결하고, 학식 주문부터 결제까지 지원하는 캠퍼스 앱**
 
