@@ -48,7 +48,7 @@ public class OrderPickupScheduler {
 
             if (payment.getApprovedAt() != null && payment.getApprovedAt().plusMinutes(5).isBefore(now)) {
                 try {
-                    paymentService.cancelOrFail(order.getId(), false);
+                    paymentService.refund(order.getId());
                     order.setStatus(OrderStatus.CANCELLED);
                     orderRepository.save(order);
                     orderSocketPublisher.sendCancelled(order);

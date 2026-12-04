@@ -44,7 +44,7 @@ public class PaymentController {
     @GetMapping("/cancel")
     public ResponseEntity<String> cancel(@RequestParam("partner_order_id") Long orderId) {
         log.warn("[CANCEL] 결제 취소 요청. 주문 ID: {}", orderId);
-        paymentService.cancelOrFail(orderId, false);
+        paymentService.handleCancelCallback(orderId);
         String appUrl = "myapp://payment/cancel?partner_order_id=" + orderId;
         return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, "text/html; charset=UTF-8")
                 .body(makeReturnHtml("결제가 취소되었습니다.", "결제가 취소되었습니다.",
@@ -54,7 +54,7 @@ public class PaymentController {
     @GetMapping("/fail")
     public ResponseEntity<String> fail(@RequestParam("partner_order_id") Long orderId) {
         log.error("[FAIL] 결제 실패 요청. 주문 ID: {}", orderId);
-        paymentService.cancelOrFail(orderId, true);
+        paymentService.handleFailCallback(orderId);
         String appUrl = "myapp://payment/fail?partner_order_id=" + orderId;
         return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, "text/html; charset=UTF-8")
                 .body(makeReturnHtml("결제에 실패했습니다.", "결제에 실패했습니다.",
