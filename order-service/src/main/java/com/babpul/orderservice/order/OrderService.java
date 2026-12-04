@@ -11,6 +11,7 @@ import com.babpul.orderservice.client.dto.StoreInfoDto;
 import com.babpul.orderservice.client.dto.UserInfoDto;
 import com.babpul.orderservice.order.sequence.DailyOrderNumberGenerator;
 import com.babpul.orderservice.orderitem.OrderItem;
+import com.babpul.orderservice.payment.PaymentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -34,6 +35,7 @@ public class OrderService {
     private final StoreServiceClient storeServiceClient;
     private final MatchingServiceClient matchingServiceClient;
     private final DailyOrderNumberGenerator dailyOrderNumberGenerator;
+    private final PaymentService paymentService;
 
     @Transactional
     public Order createOrder(Long userId, LocalDateTime reservedAt, OrderMode orderMode, String requirement) {
@@ -124,7 +126,8 @@ public class OrderService {
 
     @Transactional
     public Order cancelOrder(Long userId, Long orderId) {
-        Order order = orderRepository.findById(orderId)
+        // 사장님이 같은 주문을 수락하는 중이면 끝날 때까지 기다렸다가 바뀐 상태를 보고 판단한다
+        Order order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new RuntimeException("주문을 찾을 수 없습니다."));
 
         if (!order.getUserId().equals(userId)) {
@@ -133,6 +136,12 @@ public class OrderService {
 
         if (order.getStatus() != OrderStatus.PENDING && order.getStatus() != OrderStatus.PAID) {
             throw new IllegalStateException("이미 조리 중이거나 완료된 주문은 취소할 수 없습니다.");
+        }
+
+        // 결제가 끝난 주문은 카카오페이 환불까지 성공해야 취소된다.
+        // 환불이 실패하면 예외로 트랜잭션 전체가 롤백되어 주문은 결제 완료 상태로 남는다.
+        if (order.getStatus() == OrderStatus.PAID) {
+            paymentService.refund(orderId);
         }
 
         order.setStatus(OrderStatus.CANCELLED);
@@ -144,7 +153,8 @@ public class OrderService {
 
     @Transactional
     public Order updateOrderStatus(Long requesterId, Long orderId, OrderStatus nextStatus) {
-        Order order = orderRepository.findById(orderId)
+        // 사용자 취소(환불)와 동시에 수락하면 "환불됐는데 조리 중"인 주문이 생길 수 있어 락을 건다
+        Order order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new RuntimeException("주문을 찾을 수 없습니다."));
 
         if (!order.getOwnerIdSnapshot().equals(requesterId)) {
@@ -159,6 +169,12 @@ public class OrderService {
 
         if (nextStatus == OrderStatus.READY) {
             order.setPickupAt(LocalDateTime.now());
+        }
+
+        // 사장님이 결제 완료·수락된 주문을 취소하면 환불도 함께 한다 (실패 시 전체 롤백)
+        if (nextStatus == OrderStatus.CANCELLED
+                && (current == OrderStatus.PAID || current == OrderStatus.ACCEPTED)) {
+            paymentService.refund(orderId);
         }
 
         order.setStatus(nextStatus);
