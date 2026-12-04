@@ -16,7 +16,10 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "orders")
+@Table(name = "orders",
+        // 주문 번호 발급이 잘못되더라도 같은 가게·같은 날 번호가 중복 저장되지 않게 막는 마지막 안전장치
+        uniqueConstraints = @UniqueConstraint(name = "uk_orders_store_date_seq",
+                columnNames = {"store_id", "order_date", "daily_seq"}))
 public class Order {
 
     @Id

@@ -9,6 +9,7 @@ import com.babpul.orderservice.client.UserServiceClient;
 import com.babpul.orderservice.client.dto.FcmRequestDto;
 import com.babpul.orderservice.client.dto.StoreInfoDto;
 import com.babpul.orderservice.client.dto.UserInfoDto;
+import com.babpul.orderservice.order.sequence.DailyOrderNumberGenerator;
 import com.babpul.orderservice.orderitem.OrderItem;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +33,7 @@ public class OrderService {
     private final UserServiceClient userServiceClient;
     private final StoreServiceClient storeServiceClient;
     private final MatchingServiceClient matchingServiceClient;
+    private final DailyOrderNumberGenerator dailyOrderNumberGenerator;
 
     @Transactional
     public Order createOrder(Long userId, LocalDateTime reservedAt, OrderMode orderMode, String requirement) {
@@ -112,11 +114,10 @@ public class OrderService {
         cartRepository.save(cart);
 
         LocalDate today = LocalDate.now();
-        int seq = orderRepository.findMaxDailySeq(storeId, today) + 1;
-        char storeChar = (char) ('A' + (storeId - 1) % 26);
+        int seq = dailyOrderNumberGenerator.next(storeId, today);
         order.setOrderDate(today);
         order.setDailySeq(seq);
-        order.setOrderNumber(storeChar + "-" + seq);
+        order.setOrderNumber(DailyOrderNumberGenerator.format(storeId, seq));
 
         return orderRepository.save(order);
     }

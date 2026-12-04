@@ -10,6 +10,7 @@ import com.babpul.orderservice.order.Order;
 import com.babpul.orderservice.order.OrderMode;
 import com.babpul.orderservice.order.OrderRepository;
 import com.babpul.orderservice.order.OrderStatus;
+import com.babpul.orderservice.order.sequence.DailyOrderNumberGenerator;
 import com.babpul.orderservice.orderitem.OrderItem;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +32,7 @@ public class RandomOrderService {
     private final MenuClient menuClient;
     private final OrderRepository orderRepository;
     private final MatchingServiceClient matchingServiceClient;
+    private final DailyOrderNumberGenerator dailyOrderNumberGenerator;
 
     @Transactional
     public Order createRandomOrder(AuthenticatedUser authUser, RandomOrderRequestDto request) {
@@ -94,11 +96,10 @@ public class RandomOrderService {
         order.setOrderItems(List.of(item));
 
         LocalDate today = LocalDate.now();
-        int seq = orderRepository.findMaxDailySeq(request.getStoreId(), today) + 1;
-        char storeChar = (char) ('A' + (request.getStoreId() - 1) % 26);
+        int seq = dailyOrderNumberGenerator.next(request.getStoreId(), today);
         order.setOrderDate(today);
         order.setDailySeq(seq);
-        order.setOrderNumber(storeChar + "-" + seq);
+        order.setOrderNumber(DailyOrderNumberGenerator.format(request.getStoreId(), seq));
 
         Order saved = orderRepository.save(order);
 
