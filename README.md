@@ -1,10 +1,4 @@
-<p align="center">
-  <img src="./assets/babpul-banner.webp" alt="밥플 · Babpul - 간편한 학식 주문 플랫폼" width="400">
-</p>
-
-<p align="center">
-  <a href="https://leeseoyoung16.github.io/">🙋 개발자 포트폴리오</a>　·　<a href="https://leeseoyoung16.github.io/#/projects/babpul">밥플 프로젝트 소개</a>
-</p>
+# 🍚 밥플 · Babpul
 
 **공강이 겹치는 학생을 연결하고, 학식 주문부터 결제까지 지원하는 캠퍼스 앱**
 
@@ -26,7 +20,7 @@
 
 ## 🎬 시연
 
-[![밥플 앱 기능 시연 영상 재생](https://i.ytimg.com/vi/plEzpADk9tQ/hqdefault.jpg)](https://youtu.be/plEzpADk9tQ)
+<img src="./assets/babpul-demo.gif" alt="밥플 앱 시연 화면" width="720">
 
 [▶ 앱 화면으로 기능 보기](https://youtu.be/plEzpADk9tQ)　·　[▶ 학생과 운영자의 이용 시나리오 보기](https://youtu.be/hIyk-QpC4Eo)
 
