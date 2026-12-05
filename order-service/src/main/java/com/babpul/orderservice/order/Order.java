@@ -19,7 +19,13 @@ import java.util.List;
 @Table(name = "orders",
         // 주문 번호 발급이 잘못되더라도 같은 가게·같은 날 번호가 중복 저장되지 않게 막는 마지막 안전장치
         uniqueConstraints = @UniqueConstraint(name = "uk_orders_store_date_seq",
-                columnNames = {"store_id", "order_date", "daily_seq"}))
+                columnNames = {"store_id", "order_date", "daily_seq"}),
+        indexes = {
+                // 진행 중 주문 조회: WHERE user_id = ? AND status <> 'COMPLETED'
+                @Index(name = "idx_orders_user_status", columnList = "user_id, status"),
+                // 30초마다 도는 스케줄러들의 findByStatusIn (PENDING, PAID 등)
+                @Index(name = "idx_orders_status", columnList = "status")
+        })
 public class Order {
 
     @Id

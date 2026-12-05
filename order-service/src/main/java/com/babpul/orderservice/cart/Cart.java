@@ -16,6 +16,10 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(indexes = {
+        // 장바구니 담기·비우기·주문마다 실행: WHERE user_id = ? AND status = 'ACTIVE'
+        @Index(name = "idx_cart_user_status", columnList = "user_id, status")
+})
 public class Cart {
 
     @Id
